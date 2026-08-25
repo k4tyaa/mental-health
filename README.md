@@ -1,27 +1,37 @@
-# Student Wellbeing: A Reproducible R Analysis
+# Sleep and Depressive Symptoms in U.S. Adults
 
-An ethical, beginner-friendly psychology data project exploring how sleep, study load, social support, and perceived stress relate to student wellbeing.
+A reproducible R portfolio project using the **CDC National Health and Nutrition Examination Survey (NHANES), August 2021–August 2023** to explore how usual weekday sleep duration relates to PHQ-9 depressive-symptom scores among adults.
 
-> **Portfolio status:** Work in progress. The current version uses simulated data only—no real participant information.
-
-## Why this project
-
-This project connects my interests in psychology, student wellbeing, mental health, and research methods with practical skills in R. It demonstrates a transparent workflow similar to the survey analysis I have completed with Qualtrics and SPSS.
+> This is an educational secondary analysis—not a clinical assessment and not evidence that sleep causes depression.
 
 ## Research questions
 
-1. Is perceived stress associated with lower wellbeing?
-2. Do sleep and social support explain additional variation in wellbeing?
-3. Does the stress–wellbeing association remain after accounting for study hours?
+1. How do weighted average PHQ-9 scores differ across short, recommended-range, and long weekday sleep groups?
+2. Is the relationship between sleep duration and PHQ-9 score nonlinear?
+3. Does that pattern remain after adjusting for age and sex?
 
-## Skills demonstrated
+## Why this project fits my goals
 
-- Reproducible data simulation and cleaning in R
-- Descriptive statistics and data visualization
-- Pearson correlation and multiple linear regression
-- APA-style reporting
-- Responsible interpretation of non-causal, synthetic data
-- Clear documentation and version control
+This project combines my interests in mental health, behavioural science, and psychology research with developing R skills. It demonstrates a workflow that complements my experience with Qualtrics and SPSS while adding public-data acquisition, survey weighting, reproducibility, and visualization.
+
+## Data source
+
+The script downloads three official NHANES transport files directly from the CDC:
+
+- [Depression Screener (DPQ_L)](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DPQ_L.htm)
+- [Sleep Disorders Questionnaire (SLQ_L)](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SLQ_L.htm)
+- [Demographics and Sample Weights (DEMO_L)](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DEMO_L.htm)
+
+The files are joined using the anonymous respondent identifier `SEQN`. The analysis keeps adults with complete PHQ-9 items, weekday sleep duration, age, sex, survey weights, strata, and primary sampling unit variables.
+
+## Methods
+
+- Calculates PHQ-9 total scores from the nine CDC items
+- Categorizes weekday sleep as **short (<7 hours)**, **recommended range (7–9 hours)**, or **long (>9 hours)** for descriptive visualization
+- Uses NHANES MEC examination weights and the masked survey design
+- Estimates weighted means with 95% confidence intervals
+- Fits a survey-weighted linear model with linear and quadratic sleep terms, age, and sex
+- Exports a cleaned analytic dataset containing only required variables
 
 ## Repository structure
 
@@ -29,35 +39,46 @@ This project connects my interests in psychology, student wellbeing, mental heal
 .
 ├── README.md
 ├── analysis/
-│   └── student_wellbeing_analysis.R
+│   └── nhanes_sleep_depression.R
 ├── docs/
 │   └── data_dictionary.md
-└── outputs/                 # Created when the script runs
+└── outputs/                 # Generated locally; ignored by Git
 ```
 
-## Run the analysis
+## Run the project
 
-1. Install [R](https://www.r-project.org/) and optionally [RStudio](https://posit.co/download/rstudio-desktop/).
-2. Open this repository as an R project or set the working directory to its root.
-3. Run:
+Install R and RStudio, then install the required packages once:
 
 ```r
-source("analysis/student_wellbeing_analysis.R")
+install.packages(c("haven", "dplyr", "ggplot2", "survey"))
 ```
 
-The script uses base R, sets a random seed, creates a synthetic dataset, prints descriptive and inferential results, and saves a figure and CSV outputs.
+From the repository root, run:
 
-## Ethical note
+```r
+source("analysis/nhanes_sleep_depression.R")
+```
 
-The dataset is simulated for learning and portfolio demonstration. Results must not be treated as evidence about UBC students or any real population. A future study involving participants would require informed consent, appropriate ethics review, privacy protections, validated measures, and a preregistered analysis plan.
+The script downloads public data directly from the CDC and creates:
+
+- `outputs/analytic_sample.csv`
+- `outputs/weighted_group_summary.csv`
+- `outputs/sleep_phq9_weighted_means.png`
+- `outputs/model_coefficients.csv`
+
+## Interpretation guardrails
+
+NHANES is cross-sectional, so this analysis cannot establish direction or causation. Depression may affect sleep, sleep may affect mood, and both may reflect other variables. The PHQ-9 includes a sleep-disturbance item, which creates conceptual overlap with the predictor. Self-reported usual sleep duration is not an objective sleep measure. National estimates require correct weights and survey-design variables; unweighted output should not be described as nationally representative.
+
+No restricted or directly identifying data are used. The self-harm item contributes to the standard total score but is never displayed at the individual level.
 
 ## Next steps
 
-- Add missing-data checks and assumption diagnostics
-- Create an R Markdown or Quarto report
-- Compare R output with an equivalent SPSS workflow
-- Add automated checks with GitHub Actions
-- Adapt the workflow to an openly licensed real dataset
+- Add household income and education as theoretically justified covariates
+- Compare weekday and weekend sleep
+- Produce an R Markdown/Quarto report with APA-style results
+- Conduct sensitivity analyses for PHQ-9 scoring and missingness
+- Add automated code checks
 
 ## Author
 
