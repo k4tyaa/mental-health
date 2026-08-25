@@ -24,6 +24,12 @@ The script downloads three official NHANES transport files directly from the CDC
 
 The files are joined using the anonymous respondent identifier `SEQN`. The analysis keeps adults with complete PHQ-9 items, weekday sleep duration, age, sex, survey weights, strata, and primary sampling unit variables.
 
+## Preliminary finding
+
+In a reproducibility check of 5,377 complete adult records, weighted mean PHQ-9 scores were **4.94** for short sleep, **3.52** for 7–9 hours, and **5.44** for long sleep. This U-shaped descriptive pattern is not causal. See the [preliminary results and interpretation](docs/preliminary_results.md).
+
+![Weighted mean PHQ-9 scores by sleep group](figures/weighted_phq9_by_sleep.svg)
+
 ## Methods
 
 - Calculates PHQ-9 total scores from the nine CDC items
@@ -41,7 +47,10 @@ The files are joined using the anonymous respondent identifier `SEQN`. The analy
 ├── analysis/
 │   └── nhanes_sleep_depression.R
 ├── docs/
-│   └── data_dictionary.md
+│   ├── data_dictionary.md
+│   └── preliminary_results.md
+├── figures/
+│   └── weighted_phq9_by_sleep.svg
 └── outputs/                 # Generated locally; ignored by Git
 ```
 
