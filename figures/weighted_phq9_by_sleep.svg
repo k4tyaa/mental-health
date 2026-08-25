@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+  <title id="title">Weighted mean PHQ-9 score by weekday sleep duration</title>
+  <desc id="desc">Bar chart. Short sleep: 4.94. Recommended range: 3.52. Long sleep: 5.44.</desc>
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="70" y="48" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#241f31">Weighted PHQ-9 scores by weekday sleep</text>
+  <text x="70" y="78" font-family="Arial, sans-serif" font-size="15" fill="#5d5668">U.S. adults, NHANES August 2021–August 2023 · weighted descriptive means</text>
+  <line x1="90" y1="450" x2="850" y2="450" stroke="#393442" stroke-width="2"/>
+  <line x1="90" y1="110" x2="90" y2="450" stroke="#393442" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#625b6b">
+    <text x="67" y="455">0</text><text x="67" y="358">2</text><text x="67" y="261">4</text><text x="67" y="164">6</text>
+  </g>
+  <g stroke="#ded9e5" stroke-width="1">
+    <line x1="90" y1="353" x2="850" y2="353"/><line x1="90" y1="256" x2="850" y2="256"/><line x1="90" y1="159" x2="850" y2="159"/>
+  </g>
+  <rect x="155" y="210.4" width="150" height="239.6" rx="5" fill="#7b6aa8"/>
+  <rect x="375" y="279.3" width="150" height="170.7" rx="5" fill="#4f8a8b"/>
+  <rect x="595" y="186.2" width="150" height="263.8" rx="5" fill="#b85c7a"/>
+  <g font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#241f31">
+    <text x="230" y="198">4.94</text><text x="450" y="267">3.52</text><text x="670" y="174">5.44</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#393442">
+    <text x="230" y="478">Short</text><text x="230" y="497">(&lt;7 h)</text>
+    <text x="450" y="478">Recommended range</text><text x="450" y="497">(7–9 h)</text>
+    <text x="670" y="478">Long</text><text x="670" y="497">(&gt;9 h)</text>
+  </g>
+  <text transform="translate(25 330) rotate(-90)" font-family="Arial, sans-serif" font-size="15" fill="#393442">Weighted mean PHQ-9 score</text>
+  <text x="70" y="540" font-family="Arial, sans-serif" font-size="12" fill="#6d6674">Descriptive association only; no causal interpretation. Formal survey-design confidence intervals pending R execution.</text>
+</svg>
