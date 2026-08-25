@@ -55,11 +55,15 @@ analytic <- dpq %>%
       levels = c(1, 2),
       labels = c("Male", "Female")
     ),
-    sleep_group = cut(
-      sleep_hours,
-      breaks = c(-Inf, 7, 9, Inf),
-      right = FALSE,
-      labels = c("Short (<7 h)", "Recommended range (7–9 h)", "Long (>9 h)")
+    sleep_group = case_when(
+      sleep_hours < 7 ~ "Short (<7 h)",
+      sleep_hours <= 9 ~ "Recommended range (7–9 h)",
+      sleep_hours > 9 ~ "Long (>9 h)",
+      TRUE ~ NA_character_
+    ),
+    sleep_group = factor(
+      sleep_group,
+      levels = c("Short (<7 h)", "Recommended range (7–9 h)", "Long (>9 h)")
     )
   ) %>%
   filter(
