@@ -1,0 +1,8 @@
+# R session and editor files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Generated analysis outputs
+outputs/
